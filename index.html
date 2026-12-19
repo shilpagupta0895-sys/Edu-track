@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrack | Free Learning, AI Colourful Notes &amp; Student Guidance (2026–27)</title>
+  <meta name="description" content="EduTrack helps Classes 6–12 students learn smarter with AI-generated colourful animated revision notes, practice worksheets with answer keys, personalised study tasks, trusted educator shortcuts, and local progress tracking.">
+  <meta name="keywords" content="EduTrack, Classes 6-12, CBSE, Commerce, Accountancy, Business Studies, Next Toppers, AI revision notes, practice worksheets, free student guidance, Session 2026-27">
+  <meta name="author" content="EduTrack Team — Aditya Jain (CEO)">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="EduTrack | Learn • Practise • Grow (Session 2026–27)">
+  <meta property="og:description" content="AI-powered animated colourful topic notes, smart practice worksheets, study plans, and trusted educator shortcuts for Classes 6–12.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EduTrack | Free Learning &amp; Student Guidance">
+  <meta name="twitter:description" content="Build animated colourful topic notes, practice worksheets with answer keys, and track your learning progress.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300a88f'/%3E%3Cstop offset='100%25' stop-color='%232878df'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #f8fafc; color: #172033; }
+    .navy { background: #102a43; }
+    .gradient { background: linear-gradient(135deg, #00a88f, #2878df); }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 18px; box-shadow: 0 5px 18px #0f29420a; }
+    .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; background: white; }
+    .field:focus { outline: 2px solid #00a88f; outline-offset: 1px; }
+    .btn { border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; transition: opacity .15s, transform .1s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #008f7b; color: white; }
+    .btn-primary:hover { background: #007866; }
+    .muted { color: #64748b; }
+
+    /* Animated Notes & SVG Drawing Effects */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .anim-note-card {
+      opacity: 0;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .anim-delay-1 { animation-delay: 0.06s; }
+    .anim-delay-2 { animation-delay: 0.12s; }
+    .anim-delay-3 { animation-delay: 0.18s; }
+    .anim-delay-4 { animation-delay: 0.24s; }
+    .anim-delay-5 { animation-delay: 0.30s; }
+    .anim-delay-6 { animation-delay: 0.36s; }
+    .svg-draw path,
+    .svg-draw line,
+    .svg-draw circle,
+    .svg-draw rect,
+    .svg-draw polyline,
+    .svg-draw polygon {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 1.4s ease-out forwards;
+    }
+    .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+
+    @media print {
+      header, footer, section:not(#worksheet), #worksheet form, #printSheet, #saveNoteBtn, #replayAnimBtn, #toggleKeyBtn, #savedNotesDrawer, #aiStatusBanner, #aiTutorFab, #aiTutorDrawer, #toastContainer, #confirmModal, #legalModal { display: none !important; }
+      body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; border: 0; }
+      #worksheet { display: block !important; padding: 0 !important; }
+      #worksheet .max-w-7xl { display: block !important; }
+      #worksheet .max-w-7xl > div:first-child { display: none !important; }
+      #sheetOutput { color: black !important; }
+      .anim-note-card, .anim-float {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      .svg-draw path, .svg-draw line, .svg-draw circle, .svg-draw rect, .svg-draw polyline, .svg-draw polygon {
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
+      }
+      @page { size: A4; margin: 14mm; }
+      #printable { font-size: 11pt; }
+      #printable li, #printable .note-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900">Please confirm</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-2"></p>
+      <div class="flex justify-end gap-3 mt-6">
+        <button id="confirmCancel" type="button" class="btn border border-slate-300 bg-white text-slate-700 text-sm">Cancel</button>
+        <button id="confirmOk" type="button" class="btn bg-red-600 hover:bg-red-700 text-white text-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 shadow-2xl border border-slate-200">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="legalModalTitle" class="text-xl font-extrabold text-slate-900">Privacy Policy &amp; Parent/Guardian Safeguards</h3>
+        <button type="button" onclick="closeLegalModal()" class="text-slate-500 hover:text-slate-900 font-bold text-xl leading-none px-2">×</button>
+      </div>
+      <div id="legalModalBody" class="mt-4 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="btn btn-primary text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="navy text-white sticky top-0 z-40 shadow-lg">
+    <div class="bg-gradient-to-r from-fuchsia-600 via-violet-600 to-blue-600 text-white text-center px-3 py-2 text-xs sm:text-sm font-extrabold tracking-wide">
+      SESSION 2026–27 · OUR MOTTO: LEARN • PRACTISE • GROW
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="gradient w-11 h-11 rounded-xl flex items-center justify-center text-xl">🎓</span>
+        <span>
+          <b class="text-2xl">Edu<span class="text-teal-300">Track</span></b>
+          <small class="block text-slate-300 text-xs">Learn • Practise • Grow | Classes 6–12 · Session 2026–27</small>
+        </span>
+      </a>
+      <nav class="hidden lg:flex gap-5 text-sm text-slate-200">
+        <a href="#subjects" class="hover:text-white">Subjects</a>
+        <a href="#diagnosis" class="hover:text-white">My learning plan</a>
+        <a href="#worksheet" class="hover:text-white">Worksheet maker</a>
+        <a href="#videos" class="hover:text-white">Video teachers</a>
+        <a href="#resources" class="hover:text-white">Exam resources</a>
+        <a href="#leadership" class="hover:text-white">Leadership</a>
+        <a href="#innovation" class="hover:text-white">Innovation</a>
+        <a href="#presentation" class="hover:text-white">Pitch deck</a>
+        <a href="#membership" class="hover:text-white">Plans</a>
+      </nav>
+      <button class="btn bg-white text-slate-900 text-sm" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})" id="accountButton">Sign in</button>
+    </div>
+    <div class="lg:hidden bg-slate-800 px-4 py-2 flex gap-4 overflow-x-auto text-xs text-white whitespace-nowrap">
+      <a href="#subjects">Subjects</a>
+      <a href="#diagnosis">Learning tasks</a>
+      <a href="#worksheet">Worksheets</a>
+      <a href="#videos">Teachers</a>
+      <a href="#resources">Resources</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#innovation">Innovation</a>
+      <a href="#presentation">Pitch deck</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="py-16 md:py-24 bg-gradient-to-br from-emerald-50 via-white to-blue-50">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-flex rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold mb-5">SESSION 2026–27 • STUDENT-FIRST</span>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight text-slate-900">Your learning journey, <span class="text-emerald-600">made simpler.</span></h1>
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed">Tell us what feels difficult. Build colourful animated topic notes with drawings, NCERT/CBSE-style practice worksheets with answer keys, manageable study tasks, trusted educator shortcuts, and a place to track your progress.</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a class="btn btn-primary" href="#diagnosis">Find my weak areas →</a>
+            <a class="btn border border-slate-300 bg-white" href="#worksheet">Make a worksheet</a>
+          </div>
+          <p class="text-xs muted mt-5">Designed to support students in government and other schools—not replace teachers, school or official curriculum guidance.</p>
+        </div>
+        <div class="card p-6 md:p-8">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-xl">Your study dashboard</h2>
+            <span id="profileBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Local demo</span>
+          </div>
+          <p class="text-sm muted mt-1">Your progress is saved locally in this browser on this device.</p>
+          <div class="grid grid-cols-3 gap-3 mt-6">
+            <div class="rounded-xl bg-emerald-50 p-4"><div class="text-xs sm:text-sm text-emerald-800">Tasks completed</div><div id="completedCount" class="text-3xl font-extrabold mt-2">0</div></div>
+            <div class="rounded-xl bg-blue-50 p-4"><div class="text-xs sm:text-sm text-blue-800">Tasks to do</div><div id="pendingCount" class="text-3xl font-extrabold mt-2">0</div></div>
+            <div class="rounded-xl bg-violet-50 p-4"><div class="text-xs sm:text-sm text-violet-800">Saved notes</div><div id="savedNotesCount" class="text-3xl font-extrabold mt-2">0</div></div>
+          </div>
+          <div class="mt-5">
+            <div class="flex justify-between text-sm mb-2"><span>My progress</span><b id="progressLabel">0%</b></div>
+            <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div></div>
+          </div>
+          <div id="welcomeStatus" class="mt-5 text-sm text-slate-600">Sign in locally or create your learning profile to personalise your experience.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="py-12 md:py-16 bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-700 text-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-[1.1fr,1fr] gap-8 items-center">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100">Our mission · Education for everyone</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-3 leading-tight">The best learning support should not come with an unaffordable price tag.</h2>
+            <p class="mt-4 text-white/90 leading-relaxed">We want students to get useful, high-quality learning support without families feeling they must pay expensive private-school fees to help their children succeed. EduTrack aims to make practice, revision and study guidance more accessible.</p>
+          </div>
+          <div class="rounded-2xl border border-white/25 bg-white/10 p-6 md:p-7">
+            <div class="text-4xl" aria-hidden="true">🏫 📚 🌱</div>
+            <h3 class="text-xl font-extrabold mt-3">Make government schools a choice families feel proud to make.</h3>
+            <p class="mt-3 text-white/90 leading-relaxed">Our hope is that students and families will confidently consider government schools, while choosing the school that best meets each child’s needs. We want to support that confidence with accessible learning resources—not replace teachers or schools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT PROFILE -->
+    <section id="account" class="py-12">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="card p-6 md:p-8">
+          <div class="flex flex-wrap justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold">Student profile</h2>
+              <p class="muted text-sm mt-1">Use an email address to label your profile on this device.</p>
+            </div>
+            <span class="text-xs rounded-full bg-amber-50 text-amber-800 px-3 py-1 h-fit font-semibold">Local demo profile</span>
+          </div>
+          <form id="accountForm" class="grid md:grid-cols-3 gap-3 mt-5">
+            <input id="studentName" class="field" placeholder="Student name (optional)" maxlength="60">
+            <input id="studentEmail" class="field" type="email" placeholder="Email address" required>
+            <button class="btn btn-primary" type="submit">Save profile</button>
+          </form>
+          <div id="profileStatusNote" class="hidden mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-900 font-medium" role="status" aria-live="polite"></div>
+          <p class="text-xs muted mt-3">Privacy note: this standalone HTML demo stores your profile, tasks, and saved notes locally in this browser (with a tab fallback when storage is restricted). Clearing browser data or changing devices can remove them. Students under 18 should ask a parent/guardian for guidance.</p>
+          <button id="signOut" class="hidden mt-3 text-sm text-red-700 underline font-semibold" type="button">Clear local profile</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNOSIS / LEARNING PLAN -->
+    <section id="diagnosis" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="max-w-3xl mb-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-emerald-700">Personalised support</p>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Tell us what you find difficult</h2>
+          <p class="muted mt-3">Choose your class, subjects and topics. EduTrack will create a practical starter task list—no manual task planner or deadlines to manage.</p>
+        </div>
+        <form id="diagnosisForm" class="card p-6 grid md:grid-cols-2 gap-5">
+          <label class="text-sm font-semibold">Board / curriculum
+            <select id="boardLevel" class="field mt-2">
+              <option value="CBSE">CBSE (starter map; verify current syllabus)</option>
+              <option value="State board">State board (confirm state syllabus)</option>
+              <option value="Other">Other / school-specific curriculum</option>
+            </select>
+          </label>
+          <label class="text-sm font-semibold">Class
+            <select id="classLevel" class="field mt-2">
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+            </select>
+          </label>
+          <label class="text-sm font-semibold">Stream (Classes 11–12)
+            <select id="stream" class="field mt-2">
+              <option value="Commerce">Commerce</option><option value="Science">Science</option>
+              <option value="Humanities">Arts / Humanities</option><option value="Not applicable">Not applicable / middle or secondary school</option>
+            </select>
+          </label>
+          <label class="text-sm font-semibold">Subject
+            <select id="weakSubject" class="field mt-2" required></select>
+            <small class="block muted mt-1">Choose one subject first so tasks stay attached to the correct subject.</small>
+          </label>
+          <label class="text-sm font-semibold md:col-span-2">Chapter or topic
+            <input id="weakTopic" class="field mt-2" maxlength="160" required placeholder="e.g. Fractions, The French Revolution, Journal Entries, Demand and Supply">
+            <small class="block muted mt-1">Use the topic title from your current textbook or syllabus. If unsure, ask your teacher before practising.</small>
+          </label>
+          <label class="text-sm font-semibold">How confident do you feel?
+            <select id="confidence" class="field mt-2">
+              <option value="low">I need the basics explained</option>
+              <option value="medium">I understand some of it</option>
+              <option value="high">I need more practice</option>
+            </select>
+          </label>
+          <label class="text-sm font-semibold">Time available today
+            <select id="studyTime" class="field mt-2">
+              <option value="10">10 minutes</option><option value="15" selected>15 minutes</option>
+              <option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option>
+            </select>
+          </label>
+          <div class="md:col-span-2">
+            <button class="btn btn-primary" type="submit">Build my smart study plan</button>
+            <p class="text-xs muted mt-2">The study coach adapts task length and challenge to your confidence and available time. EduTrack does not claim a topic is in your syllabus unless it has been verified for your board and class.</p>
+          </div>
+        </form>
+        <div id="taskArea" class="mt-8"></div>
+      </div>
+    </section>
+
+    <!-- WORKSHEET & ANIMATED NOTES STUDIO -->
+    <section id="worksheet" class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-widest text-blue-700">SMART STUDY COACH</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Colourful notes &amp; smart practice studio</h2>
+            <p class="muted mt-3">Enter your exact topic to build animated colourful revision notes with SVG drawings or a complete 25-mark NCERT/CBSE practice worksheet with a toggleable answer key. Instant zero-delay generation.</p>
+            <form id="worksheetForm" class="card p-6 mt-6 space-y-4">
+              <label class="block text-sm font-semibold">Class
+                <select id="worksheetClass" class="field mt-2">
+                  <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+                  <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+                </select>
+              </label>
+              <label class="block text-sm font-semibold">Subject
+                <select id="worksheetSubject" class="field mt-2" required></select>
+              </label>
+              <label class="block text-sm font-semibold">Chapter / topic
+                <input id="worksheetTopic" class="field mt-2" required maxlength="160" placeholder="Enter the exact topic from your textbook">
+              </label>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <label class="block text-sm font-semibold">Stream (Classes 11–12)
+                  <select id="worksheetStream" class="field mt-2">
+                    <option value="Commerce">Commerce</option>
+                    <option value="Science">Science</option>
+                    <option value="Humanities">Humanities</option>
+                  </select>
+                </label>
+                <label class="block text-sm font-semibold">Create
+                  <select id="worksheetType" class="field mt-2">
+                    <option value="worksheet">Practice worksheet (25 Marks)</option>
+                    <option value="notes">Animated revision notes + drawing</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-primary w-full" type="submit">⚡ Build notes / worksheet</button>
+            </form>
+          </div>
+          <div class="card p-6 min-h-64">
+            <div class="flex flex-wrap justify-between items-center gap-3">
+              <h3 class="font-extrabold text-xl">Your study sheet</h3>
+              <div class="flex flex-wrap gap-3 items-center">
+                <button id="toggleKeyBtn" class="text-sm font-bold text-amber-700 underline hidden" type="button">👁️ Show Answer Key</button>
+                <button id="replayAnimBtn" class="text-sm font-bold text-violet-700 underline hidden" type="button">↻ Replay Animation</button>
+                <button id="saveNoteBtn" class="text-sm font-bold text-emerald-700 underline hidden" type="button">💾 Save Note</button>
+                <button id="printSheet" class="text-sm font-bold text-blue-700 underline hidden" type="button">Print / Save PDF</button>
+              </div>
+            </div>
+            <div id="aiStatusBanner" class="hidden mt-3 text-xs rounded-xl px-3 py-2 bg-violet-50 border border-violet-200 text-violet-800"></div>
+            <div id="sheetOutput" class="mt-4 text-sm text-slate-600">Your animated colourful notes with SVG drawings or complete NCERT/CBSE practice worksheet—with answer key—will appear here instantly.</div>
+          </div>
+        </div>
+
+        <!-- SAVED NOTES DRAWER -->
+        <div id="savedNotesDrawer" class="hidden card p-6 mt-10">
+          <div class="mb-4">
+            <h3 class="font-extrabold text-lg text-slate-900">📚 My Saved Notes</h3>
+            <p class="text-xs muted">Stored locally in this browser. Open or delete any saved sheet anytime.</p>
+          </div>
+          <div id="savedNotesList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVERTISE -->
+    <section id="advertise" class="py-12 bg-gradient-to-r from-fuchsia-600 via-violet-600 to-blue-600 text-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="rounded-3xl border border-white/25 bg-white/10 p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <span class="inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold tracking-widest uppercase">Partner with EduTrack</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-4">Want to advertise on our website?</h2>
+            <p class="mt-3 text-white/90 leading-relaxed">Reach students and families with a relevant, responsible advertisement. If you would like to place an advertisement on EduTrack, contact our project team using the email below.</p>
+          </div>
+          <div class="shrink-0 rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-violet-700">Advertising enquiries</p>
+            <a class="mt-2 inline-block text-lg md:text-xl font-extrabold text-blue-700 underline underline-offset-4 break-all" href="mailto:adityajain10910@gmail.com">Contact us by email</a>
+            <p class="text-xs text-slate-500 mt-2">Please include your brand and advertisement details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO TEACHERS -->
+    <section id="videos" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <p class="text-sm font-bold uppercase tracking-widest text-emerald-700">Learn from educators</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Trusted educator shortcuts</h2>
+        <p class="muted mt-3 max-w-3xl">Open the educator’s YouTube channel or a targeted YouTube search. Please check that videos match your board, class and current syllabus.</p>
+        <div id="videoGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8"></div>
+        <p class="text-xs muted mt-5">External links open YouTube. EduTrack does not own or endorse every video on these platforms; review content and age suitability.</p>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="subjects" class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <p class="text-sm font-bold uppercase tracking-widest text-emerald-700">Classes 6–12</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Subjects &amp; streams</h2>
+        <p class="muted mt-3">This is a broad subject catalogue, not a claim that every subject is offered in every school. Subject availability and chapter lists must be checked against the current board and school syllabus.</p>
+        <div class="grid md:grid-cols-3 gap-5 mt-8">
+          <div class="card p-6"><h3 class="font-extrabold text-lg">Classes 6–8</h3><p class="muted text-sm mt-2">English, Hindi, Mathematics, Science, Social Science, Sanskrit / third language, and computer foundations.</p></div>
+          <div class="card p-6"><h3 class="font-extrabold text-lg">Classes 9–10</h3><p class="muted text-sm mt-2">English, Hindi, Mathematics, Science, Social Science, IT / AI where offered, and <b>Sanskrit</b>.</p></div>
+          <div class="card p-6 border-emerald-300"><h3 class="font-extrabold text-lg">Classes 11–12 · Commerce</h3><p class="muted text-sm mt-2">Accountancy, Business Studies, Economics, English, Mathematics / Applied Mathematics, Entrepreneurship where offered, <b>Hindi Elective</b> and <b>Informatics Practices</b>.</p><p class="text-xs muted mt-3">Hindi Elective and Informatics Practices are listed as options; availability depends on the school and subject combination.</p></div>
+          <div class="card p-6"><h3 class="font-extrabold text-lg">Classes 11–12 · Science</h3><p class="muted text-sm mt-2">Physics, Chemistry, Mathematics / Biology, English, Computer Science / Informatics Practices, and school-approved electives.</p></div>
+          <div class="card p-6"><h3 class="font-extrabold text-lg">Classes 11–12 · Humanities</h3><p class="muted text-sm mt-2">History, Political Science, Geography, Economics, English, Hindi Elective and other school-approved subjects.</p></div>
+          <div class="card p-6"><h3 class="font-extrabold text-lg">Study resources</h3><p class="muted text-sm mt-2">Use official board/school curriculum documents first, then textbooks and teacher-selected practice.</p><a href="#resources" class="text-emerald-700 font-bold text-sm underline inline-block mt-3">View exam resources</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <p class="text-sm font-bold uppercase tracking-widest text-blue-700">One place for exam resources</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Syllabus &amp; sample papers</h2>
+        <p class="muted mt-3">Use these supplied resources as starting points and verify updates against official CBSE / school notices.</p>
+        <div class="grid md:grid-cols-3 gap-4 mt-7">
+          <a class="card p-5 hover:border-blue-300" href="https://share.google/20DuoE5UUREmQK3v8" target="_blank" rel="noopener noreferrer"><b>Class 12 sample paper</b><p class="text-sm muted mt-2">Open the provided Class 12 resource.</p><span class="text-blue-700 text-sm font-bold mt-3 inline-block">Open resource ↗</span></a>
+          <a class="card p-5 hover:border-blue-300" href="https://share.google/GbAoKBFR4lWb3YtBF" target="_blank" rel="noopener noreferrer"><b>Class 10 sample paper</b><p class="text-sm muted mt-2">Open the provided Class 10 resource.</p><span class="text-blue-700 text-sm font-bold mt-3 inline-block">Open resource ↗</span></a>
+          <a class="card p-5 hover:border-blue-300" href="https://share.google/Cs1kzf2crjz672u7w" target="_blank" rel="noopener noreferrer"><b>DOE syllabus resource</b><p class="text-sm muted mt-2">Open the supplied syllabus document.</p><span class="text-blue-700 text-sm font-bold mt-3 inline-block">Open resource ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INNOVATION -->
+    <section id="innovation" class="py-16 bg-gradient-to-br from-amber-50 via-white to-cyan-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="max-w-3xl">
+          <p class="text-sm font-extrabold uppercase tracking-widest text-orange-700">Our idea · Our impact</p>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-slate-900">A personal “Next Best Study Step” for every learner</h2>
+          <p class="muted mt-4 leading-relaxed">EduTrack combines a student's class, subject, difficult topic, confidence level and available study time to suggest a small, manageable next step. Instead of overwhelming learners with a huge study plan, it helps them decide what to practise now.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 mt-8">
+          <article class="card p-6 border-t-4 border-orange-400"><div class="text-3xl">🎯</div><h3 class="font-extrabold text-lg mt-3">Start where you struggle</h3><p class="text-sm muted mt-2">Choose a difficult topic and confidence level to get a more suitable starting point.</p></article>
+          <article class="card p-6 border-t-4 border-cyan-500"><div class="text-3xl">⏱️</div><h3 class="font-extrabold text-lg mt-3">Fits your available time</h3><p class="text-sm muted mt-2">Get a short task list designed around the time you have today, from 10 to 45 minutes.</p></article>
+          <article class="card p-6 border-t-4 border-violet-500"><div class="text-3xl">📝</div><h3 class="font-extrabold text-lg mt-3">Practise, reflect, repeat</h3><p class="text-sm muted mt-2">Use worksheet templates and a completion dashboard to practise and keep going.</p></article>
+        </div>
+        <div class="mt-8 rounded-2xl bg-slate-900 text-white p-6 md:p-8">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-cyan-300">What makes EduTrack distinctive?</p>
+          <h3 class="text-2xl font-extrabold mt-2">Small, syllabus-aware steps with access in mind.</h3>
+          <p class="text-slate-300 mt-3 leading-relaxed">Our intended differentiator is bringing topic-level practice suggestions, time-aware tasks, printable study templates and local progress tracking together in one straightforward student experience. This is a promising project concept—not a verified claim that no one in India has ever built something similar. A documented competitor study and student testing would be needed before making that claim.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership" class="py-16 bg-gradient-to-br from-indigo-50 via-white to-emerald-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <p class="text-sm font-bold uppercase tracking-widest text-blue-700">The people behind EduTrack</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 text-slate-900">Meet Our Project Team</h2>
+        <p class="muted mt-3 max-w-3xl">EduTrack is being developed by a team of five members, each taking responsibility for an important part of the project.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+          <article class="card p-6 border-t-4 border-emerald-500">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl">👑</div>
+            <h3 class="font-extrabold text-lg mt-4">Aditya Jain</h3>
+            <p class="text-sm font-bold text-emerald-700 mt-1">Chief Executive Officer (CEO) · Head of Project</p>
+            <p class="text-sm muted mt-3">Leads the team’s overall vision, planning, project direction and final coordination.</p>
+          </article>
+          <article class="card p-6 border-t-4 border-blue-500">
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl">💰</div>
+            <h3 class="font-extrabold text-lg mt-4">Aman Rai</h3>
+            <p class="text-sm font-bold text-blue-700 mt-1">Chief Financial Officer (CFO)</p>
+            <p class="text-sm muted mt-3">Looks after budgeting, financial planning and tracking project costs.</p>
+          </article>
+          <article class="card p-6 border-t-4 border-pink-500">
+            <div class="w-14 h-14 rounded-2xl bg-pink-100 flex items-center justify-center text-3xl">📣</div>
+            <h3 class="font-extrabold text-lg mt-4">Lakshay</h3>
+            <p class="text-sm font-bold text-pink-700 mt-1">Marketing Head</p>
+            <p class="text-sm muted mt-3">Focuses on promoting EduTrack, communicating its benefits and reaching students.</p>
+          </article>
+          <article class="card p-6 border-t-4 border-violet-500">
+            <div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center text-3xl">⚙️</div>
+            <h3 class="font-extrabold text-lg mt-4">Aditya Gupta</h3>
+            <p class="text-sm font-bold text-violet-700 mt-1">Chief Operations Officer (COO)</p>
+            <p class="text-sm muted mt-3">Coordinates day-to-day project activities and helps keep the work organised.</p>
+          </article>
+          <article class="card p-6 border-t-4 border-amber-500">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl">🤝</div>
+            <h3 class="font-extrabold text-lg mt-4">Abhishek Sharma</h3>
+            <p class="text-sm font-bold text-amber-700 mt-1">Human Resources (HR) Head</p>
+            <p class="text-sm muted mt-3">Supports teamwork, communication and coordination among project members.</p>
+          </article>
+        </div>
+        <div class="mt-8 rounded-2xl bg-slate-900 text-white p-5 md:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div><p class="text-xs uppercase tracking-widest text-emerald-300 font-bold">Project authority</p><p class="font-extrabold text-lg mt-1">As ordered by the Head of this Project</p></div>
+          <span class="text-sm text-slate-300">Team of 5 members · EduTrack</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership" class="py-16 bg-slate-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-emerald-300">Fair access to learning</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Learning access first. Clear, fair plans.</h2>
+        <p class="text-slate-300 mt-4 max-w-2xl mx-auto">Core study resources are designed around access and affordability. Any optional future service will be explained clearly before launch.</p>
+        <div class="grid md:grid-cols-2 gap-5 mt-8 text-left">
+          <div class="rounded-2xl border border-slate-700 bg-slate-800 p-6"><span class="text-emerald-300 text-sm font-bold">CORE LEARNING ACCESS</span><h3 class="text-2xl font-extrabold mt-2">Free</h3><p class="text-slate-300 text-sm mt-3">Subject guidance, educator shortcuts, local learning profile, task suggestions and worksheet templates.</p></div>
+          <div class="rounded-2xl border border-emerald-500/50 bg-slate-800 p-6"><span class="text-emerald-300 text-sm font-bold">FUTURE IDEA · NOT AVAILABLE YET</span><h3 class="text-2xl font-extrabold mt-2">₹730 / 365 days</h3><p class="text-slate-300 text-sm mt-3">Proposed pricing equivalent to ₹2/day, including leap years at the same ₹730 annual charge. Potential features: weekly or monthly tests and guided lessons for Classes 6–10.</p><p class="text-xs text-slate-400 mt-3">Any future optional features, terms, refund policy and pricing will be announced clearly before launch.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESENTATION DECK -->
+    <section id="presentation" class="py-16 bg-slate-950 text-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div>
+            <p class="text-sm font-extrabold uppercase tracking-widest text-fuchsia-300">The EduTrack story</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-2">A colourful mini presentation</h2>
+            <p class="text-slate-300 mt-3 max-w-2xl">Explore the project pitch slide by slide.</p>
+          </div>
+          <div class="flex gap-3">
+            <button id="deckPrev" type="button" class="rounded-xl border border-slate-600 px-4 py-2 font-bold hover:bg-slate-800">← Previous</button>
+            <button id="deckNext" type="button" class="rounded-xl bg-fuchsia-500 px-4 py-2 font-bold hover:bg-fuchsia-400 text-white">Next →</button>
+          </div>
+        </div>
+        <div class="mt-8 overflow-hidden rounded-3xl shadow-2xl">
+          <article class="deck-slide min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex flex-col justify-between bg-gradient-to-br from-fuchsia-600 via-violet-600 to-blue-600" data-slide="0"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">01 · The vision</div><div><div class="text-5xl mb-5">🎓 ✨</div><h3 class="text-4xl md:text-6xl font-black">EduTrack</h3><p class="text-xl md:text-2xl mt-4">Learn. Practise. Grow.</p><p class="mt-5 text-white/80">A learning companion for Classes 6–12</p></div><div class="text-sm text-white/80">Project Head &amp; CEO: Aditya Jain</div></article>
+          <article class="deck-slide hidden min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex-col justify-between bg-gradient-to-br from-cyan-500 to-emerald-600" data-slide="1"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">02 · The challenge</div><div><div class="text-5xl mb-5">🧩</div><h3 class="text-3xl md:text-5xl font-black">Where do I start?</h3><p class="text-lg md:text-xl mt-4 max-w-2xl">When a topic is difficult and time is limited, the next step can feel unclear.</p></div><div class="text-sm text-white/80">EduTrack turns a broad worry into a manageable practice step.</div></article>
+          <article class="deck-slide hidden min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex-col justify-between bg-gradient-to-br from-orange-500 to-rose-600" data-slide="2"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">03 · The solution</div><div><div class="text-5xl mb-5">🎯 ⏱️ 📝</div><h3 class="text-3xl md:text-5xl font-black">Your next best study step</h3><ul class="mt-5 space-y-2 text-lg"><li>✓ Choose class, subject and topic</li><li>✓ Set confidence and time available</li><li>✓ Get starter tasks and study-sheet templates</li></ul></div><div class="text-sm text-white/80">Supports—not replaces—teachers and official curriculum guidance.</div></article>
+          <article class="deck-slide hidden min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex-col justify-between bg-gradient-to-br from-blue-600 to-indigo-800" data-slide="3"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">04 · The experience</div><div><div class="text-5xl mb-5">📈</div><h3 class="text-3xl md:text-5xl font-black">Progress you can see</h3><p class="text-lg md:text-xl mt-4 max-w-2xl">A local dashboard tracks completed tasks, and study sheets can be printed or saved as PDF.</p></div><div class="text-sm text-white/80">Simple progress tracking and print-ready study sheets.</div></article>
+          <article class="deck-slide hidden min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex-col justify-between bg-gradient-to-br from-emerald-500 to-teal-800" data-slide="4"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">05 · The team</div><div><div class="text-5xl mb-5">🤝</div><h3 class="text-3xl md:text-5xl font-black">Five roles. One mission.</h3><div class="grid sm:grid-cols-2 gap-3 mt-5 text-base md:text-lg"><p>👑 Aditya Jain · CEO &amp; Project Head</p><p>💰 Aman Rai · CFO</p><p>📣 Lakshay · Marketing Head</p><p>⚙️ Aditya Gupta · COO</p><p>🤝 Abhishek Sharma · HR Head</p></div></div><div class="text-sm text-white/80">Team EduTrack</div></article>
+          <article class="deck-slide hidden min-h-[340px] md:min-h-[390px] p-8 md:p-12 flex-col justify-between bg-gradient-to-br from-pink-600 via-purple-700 to-slate-900" data-slide="5"><div class="text-sm font-extrabold tracking-widest uppercase text-white/80">06 · The next chapter</div><div><div class="text-5xl mb-5">🚀</div><h3 class="text-3xl md:text-5xl font-black">More confidence, one step at a time.</h3><p class="text-lg md:text-xl mt-4 max-w-2xl">Our goal is to make practical learning guidance easier to access, more manageable and more student-centred.</p><a href="#diagnosis" class="inline-block mt-6 rounded-xl bg-white px-5 py-3 font-extrabold text-slate-900">Try a learning plan →</a></div><div class="text-sm text-white/80">EduTrack · Learn • Practise • Grow</div></article>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-4">
+          <p id="deckCounter" class="text-sm text-slate-300" aria-live="polite">Slide 1 of 6</p>
+          <div class="h-2 flex-1 max-w-xs rounded-full bg-slate-800 overflow-hidden"><div id="deckProgress" class="h-full bg-fuchsia-400" style="width:16.67%"></div></div>
+          <button id="deckStart" class="text-sm font-bold text-cyan-300 underline" type="button">Back to first slide</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm muted">
+        <div>
+          <b class="text-slate-800">EduTrack</b>
+          <p class="mt-1">A learning companion for every student.</p>
+          <div class="flex gap-4 mt-2 text-xs font-bold text-slate-600">
+            <button type="button" class="underline hover:text-slate-900" onclick="openLegalModal('privacy')">Privacy &amp; Guardian Safeguards</button>
+            <button type="button" class="underline hover:text-slate-900" onclick="openLegalModal('terms')">Terms of Use</button>
+          </div>
+        </div>
+        <div class="max-w-xl">Educational support only. Confirm curriculum and exam updates with your school or official board sources. Keep account credentials private and ask a parent/guardian or teacher for help when needed.</div>
+        <a class="font-bold text-emerald-700" href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING AI TUTOR WIDGET -->
+  <button id="aiTutorFab" type="button" aria-label="Open EduTrack AI Tutor" class="fixed bottom-5 right-5 z-40 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-white px-5 py-3.5 font-extrabold shadow-2xl hover:scale-105 transition flex items-center gap-2">
+    <span class="text-lg">🤖</span>
+    <span class="text-sm">EduTrack AI Tutor</span>
+  </button>
+
+  <div id="aiTutorDrawer" class="hidden fixed bottom-20 right-5 z-50 w-[92vw] max-w-md rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[76vh]">
+    <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white p-4 flex items-center justify-between gap-3">
+      <div>
+        <h3 class="font-extrabold text-base">🤖 EduTrack AI Tutor</h3>
+        <p class="text-[11px] text-white/85">Instant step-by-step mentor · Zero delay</p>
+      </div>
+      <button id="closeAiTutorBtn" type="button" class="text-white/90 hover:text-white font-bold text-xl px-2">×</button>
+    </div>
+    <div class="px-3 pt-3 flex flex-wrap gap-1.5 bg-slate-50 border-b border-slate-200 pb-2.5">
+      <button type="button" class="ai-quick-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-100 text-violet-800 hover:bg-violet-200" data-prompt="Explain simply">Explain simply</button>
+      <button type="button" class="ai-quick-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 hover:bg-blue-200" data-prompt="Give me an example">Example</button>
+      <button type="button" class="ai-quick-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200" data-prompt="Exam strategy">Exam strategy</button>
+      <button type="button" class="ai-quick-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200" data-prompt="Quick quiz">Quick quiz</button>
+    </div>
+    <div id="aiTutorMessages" class="p-4 space-y-3 overflow-y-auto flex-1 bg-slate-50/70">
+      <div class="rounded-2xl rounded-tl-sm bg-white border border-slate-200 p-3 shadow-sm text-xs sm:text-sm text-slate-700">
+        Hi! I’m your <b>EduTrack AI Tutor</b>. Ask any doubt from Classes 6–12—Accountancy, Business Studies, Economics, Maths, Science, or Social Science—or tap a chip above.
+      </div>
+    </div>
+    <form id="aiTutorForm" class="p-3 border-t border-slate-200 bg-white flex gap-2">
+      <input id="aiTutorInput" class="field text-sm py-2" placeholder="Ask a doubt or topic..." maxlength="300" required>
+      <button type="submit" class="btn btn-primary text-sm px-4 py-2 shrink-0">Send</button>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const esc = x => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    // Toast notifications
+    function showToast(msg, tone) {
+      const box = $("toastContainer");
+      if (!box) return;
+      const palette = {
+        success: "bg-emerald-700 text-white",
+        error: "bg-red-700 text-white",
+        warning: "bg-amber-600 text-white",
+        info: "bg-slate-900 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto rounded-xl px-4 py-3 text-sm font-semibold shadow-xl ${palette[tone] || palette.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    // Confirm modal helper
+    let confirmResolver = null;
+    function showConfirm(title, message) {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        $("confirmTitle").textContent = title;
+        $("confirmMessage").textContent = message;
+        $("confirmModal").classList.remove("hidden");
+      });
+    }
+    $("confirmCancel")?.addEventListener("click", () => {
+      $("confirmModal").classList.add("hidden");
+      if (confirmResolver) confirmResolver(false);
+      confirmResolver = null;
+    });
+    $("confirmOk")?.addEventListener("click", () => {
+      $("confirmModal").classList.add("hidden");
+      if (confirmResolver) confirmResolver(true);
+      confirmResolver = null;
+    });
+
+    // Legal modals
+    window.openLegalModal = function (which) {
+      if (which === "privacy") {
+        $("legalModalTitle").textContent = "Privacy Policy & Parent/Guardian Safeguards";
+        $("legalModalBody").innerHTML = `
+          <p><b>1. Local-First Storage:</b> Your student profile, tasks, and saved notes are stored locally in your browser via <code>localStorage</code> with a tab-session fallback. No external account server is required.</p>
+          <p><b>2. Student &amp; Minor Safeguards:</b> Students under 18 should use EduTrack with parent/guardian or teacher guidance.</p>
+          <p><b>3. Full Control:</b> Clear your local profile, tasks, and saved notes anytime using <b>Clear local profile</b>.</p>
+        `;
+      } else {
+        $("legalModalTitle").textContent = "Terms of Use";
+        $("legalModalBody").innerHTML = `
+          <p><b>1. Educational Support Only:</b> EduTrack supplements—but does not replace—teachers, official NCERT/CBSE textbooks, or board notices.</p>
+          <p><b>2. Verification:</b> Always verify notes, numerical workings, and answers against your prescribed textbook.</p>
+          <p><b>3. External Links:</b> Educator shortcuts open YouTube searches; EduTrack does not control third-party sites.</p>
+        `;
+      }
+      $("legalModal").classList.remove("hidden");
+    };
+    window.closeLegalModal = () => $("legalModal")?.classList.add("hidden");
+
+    // 1. EDUCATOR DATA (Accountancy & Business Studies -> Next Toppers)
+    const educatorData = [
+      ["English", "Dear Sir", "https://www.youtube.com/results?search_query=Dear+Sir+English+official+YouTube"],
+      ["Hindi / Hindi Elective", "Hindi learning lessons", "https://www.youtube.com/results?search_query=CBSE+Hindi+Core+Hindi+Elective+Class+11+12+lessons"],
+      ["Mathematics", "Dear Sir · Maths", "https://www.youtube.com/results?search_query=Dear+Sir+Maths+official+YouTube"],
+      ["Social Science", "Next Toppers", "https://www.youtube.com/results?search_query=Next+Toppers+Social+Science+official+YouTube"],
+      ["Science", "Next Toppers", "https://www.youtube.com/results?search_query=Next+Toppers+Science+official+YouTube"],
+      ["Accountancy", "Next Toppers · 11th Commerce / 12th Commerce", "https://www.youtube.com/results?search_query=Next+Toppers+11th+Commerce+12th+Commerce+Accountancy"],
+      ["Business Studies", "Next Toppers · 11th Commerce / 12th Commerce", "https://www.youtube.com/results?search_query=Next+Toppers+11th+Commerce+12th+Commerce+Business+Studies"],
+      ["Economics", "Next Toppers · 11th Commerce / 12th Commerce", "https://www.youtube.com/results?search_query=Next+Toppers+11th+Commerce+12th+Commerce+Economics"],
+      ["Sanskrit", "Sanskrit learning · NCERT", "https://www.youtube.com/results?search_query=NCERT+Class+9+10+Sanskrit+lessons"],
+      ["Informatics Practices", "CBSE Informatics Practices", "https://www.youtube.com/results?search_query=CBSE+Class+11+12+Informatics+Practices+Python+SQL"],
+      ["Computer Science", "CodeWithHarry · Python", "https://www.youtube.com/results?search_query=CodeWithHarry+Python+playlist"],
+      ["History / Geography / Political Science", "Magnet Brains", "https://www.youtube.com/results?search_query=Magnet+Brains+Class+11+12+History+Geography+Political+Science"]
+    ];
+    if ($("videoGrid")) {
+      $("videoGrid").innerHTML = educatorData.map(([subject, name, url]) => `
+        <article class="card p-5 flex flex-col">
+          <span class="text-xs uppercase tracking-widest font-bold text-emerald-700">${esc(subject)}</span>
+          <h3 class="font-extrabold mt-2">${esc(name)}</h3>
+          <p class="text-sm muted mt-2 flex-1">Open learning videos and select the class/board playlist that matches your course.</p>
+          <a class="text-sm font-bold text-blue-700 underline mt-4" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Find lessons on YouTube ↗</a>
+        </article>
+      `).join("");
+    }
+
+    // 2. SUBJECT SELECTORS (#weakSubject & #worksheetSubject)
+    const subjectMap = {
+      middle: ["English", "Hindi", "Mathematics", "Science", "Social Science", "Sanskrit", "Computer / Digital Literacy", "Art Education", "Physical Education", "Work Education / Vocational Education"],
+      secondary: ["English", "Hindi", "Mathematics", "Science", "Social Science", "Sanskrit", "Information Technology / Artificial Intelligence", "Computer Applications", "Physical Education", "Art Education"],
+      Commerce: ["English", "Accountancy", "Business Studies", "Economics", "Mathematics", "Applied Mathematics", "Informatics Practices", "Computer Science", "Hindi Core / Hindi Elective", "Entrepreneurship", "Physical Education"],
+      Science: ["English", "Physics", "Chemistry", "Mathematics", "Biology", "Computer Science", "Informatics Practices", "Physical Education", "Hindi Core / Hindi Elective", "Economics", "Psychology"],
+      Humanities: ["English", "History", "Political Science", "Geography", "Economics", "Psychology", "Sociology", "Legal Studies", "Informatics Practices", "Computer Science", "Hindi Core / Hindi Elective", "Physical Education"]
+    };
+    function subjectsFor(cls, stream) {
+      const n = Number(((cls || "Class 6").match(/\d+/) || ["6"])[0]);
+      if (n <= 8) return subjectMap.middle;
+      if (n <= 10) return subjectMap.secondary;
+      return subjectMap[stream] || subjectMap.Commerce;
+    }
+    function fillSubjects(selectId, cls, stream) {
+      const el = $(selectId);
+      if (!el) return;
+      const prev = el.value;
+      const opts = subjectsFor(cls, stream);
+      el.innerHTML = opts.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      if (prev && opts.includes(prev)) el.value = prev;
+    }
+    function syncSubjectControls() {
+      fillSubjects("weakSubject", $("classLevel")?.value, $("stream")?.value);
+      fillSubjects("worksheetSubject", $("worksheetClass")?.value, $("worksheetStream")?.value);
+    }
+    ["classLevel", "stream", "worksheetClass", "worksheetStream"].forEach(id => {
+      $(id)?.addEventListener("change", syncSubjectControls);
+    });
+    syncSubjectControls();
+
+    // 3. LOCAL DEMO STUDENT PROFILE (localStorage + window.name fallback)
+    const WINDOW_PREFIX = "EDUTRACK_STATE_V1:";
+    function readWindowState() {
+      try {
+        if (typeof window.name === "string" && window.name.startsWith(WINDOW_PREFIX)) {
+          return JSON.parse(window.name.slice(WINDOW_PREFIX.length));
+        }
+      } catch (e) { /* ignore */ }
+      return null;
+    }
+    function writeWindowState(serialized) {
+      try {
+        if (serialized.length < 450000) window.name = WINDOW_PREFIX + serialized;
+      } catch (e) { /* ignore */ }
+    }
+    function normalizeState(raw) {
+      const s = raw && typeof raw === "object" ? raw : {};
+      const profile = s.profile && typeof s.profile === "object" && s.profile.email
+        ? {
+            name: String(s.profile.name || "").trim().slice(0, 60),
+            email: String(s.profile.email || "").trim().slice(0, 120),
+            savedAt: s.profile.savedAt || ""
+          }
+        : null;
+      return {
+        profile,
+        tasks: Array.isArray(s.tasks) ? s.tasks : [],
+        savedNotes: Array.isArray(s.savedNotes) ? s.savedNotes : [],
+        lastStudyContext: s.lastStudyContext && typeof s.lastStudyContext === "object" ? s.lastStudyContext : null
+      };
+    }
+    function loadState() {
+      try {
+        const ls = localStorage.getItem("edutrackState");
+        if (ls) return normalizeState(JSON.parse(ls));
+      } catch (e) { /* ignore */ }
+      const win = readWindowState();
+      if (win) return normalizeState(win);
+      return normalizeState({ profile: null, tasks: [], savedNotes: [], lastStudyContext: null });
+    }
+    let state = loadState();
+    let lastGeneratedNote = null;
+
+    function saveState() {
+      const serialized = JSON.stringify(state);
+      try {
+        localStorage.setItem("edutrackState", serialized);
+      } catch (e) {
+        showToast("localStorage restricted; using tab fallback.", "warning");
+      }
+      writeWindowState(serialized);
+      renderState();
+    }
+
+    function setProfileStatus(msg, isError) {
+      const el = $("profileStatusNote");
+      if (!el) return;
+      if (!msg) {
+        el.classList.add("hidden");
+        el.textContent = "";
+        return;
+      }
+      el.className = isError
+        ? "mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-900 font-medium"
+        : "mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-900 font-medium";
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function renderState() {
+      const tasks = state.tasks || [];
+      const done = tasks.filter(t => t.done).length;
+      const pending = tasks.length - done;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+
+      if ($("completedCount")) $("completedCount").textContent = done;
+      if ($("pendingCount")) $("pendingCount").textContent = pending;
+      if ($("savedNotesCount")) $("savedNotesCount").textContent = (state.savedNotes || []).length;
+      if ($("progressLabel")) $("progressLabel").textContent = pct + "%";
+      if ($("progressBar")) $("progressBar").style.width = pct + "%";
+
+      if ($("welcomeStatus")) {
+        $("welcomeStatus").textContent = state.profile
+          ? `Welcome${state.profile.name ? ", " + state.profile.name : ""}! Your local profile is active (${state.profile.email}).`
+          : "Sign in locally or create your learning profile to personalise your experience.";
+      }
+      if ($("accountButton")) $("accountButton").textContent = state.profile ? "Profile saved" : "Sign in";
+      if ($("signOut")) $("signOut").classList.toggle("hidden", !state.profile);
+      if ($("profileBadge")) {
+        $("profileBadge").textContent = state.profile ? "Profile active" : "Local demo";
+        $("profileBadge").className = state.profile
+          ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"
+          : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+      }
+      if (state.profile) {
+        if ($("studentName") && document.activeElement !== $("studentName")) $("studentName").value = state.profile.name || "";
+        if ($("studentEmail") && document.activeElement !== $("studentEmail")) $("studentEmail").value = state.profile.email || "";
+        setProfileStatus(`Active local profile: ${state.profile.name ? state.profile.name + " · " : ""}${state.profile.email}`, false);
+      } else {
+        setProfileStatus("", false);
+      }
+
+      const taskArea = $("taskArea");
+      if (taskArea) {
+        if (tasks.length) {
+          taskArea.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+              <h3 class="text-2xl font-extrabold">Your ready-made task list</h3>
+              <button class="text-sm underline font-bold text-red-700" type="button" onclick="window.clearTasks()">Clear tasks</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${tasks.map((t, i) => `
+                <label class="card p-4 flex gap-3 items-start cursor-pointer ${t.done ? "opacity-60" : ""}">
+                  <input type="checkbox" class="mt-1 w-5 h-5 accent-emerald-600" ${t.done ? "checked" : ""} onchange="window.toggleTask(${i})">
+                  <span>
+                    <b class="${t.done ? "line-through" : ""}">${esc(t.title)}</b>
+                    <span class="block text-sm muted mt-1">${esc(t.subject)} · ${esc(t.minutes)} min</span>
+                    <span class="block text-sm mt-2">${esc(t.detail)}</span>
+                  </span>
+                </label>
+              `).join("")}
+            </div>`;
+        } else {
+          taskArea.innerHTML = "";
+        }
+      }
+
+      const drawer = $("savedNotesDrawer");
+      const list = $("savedNotesList");
+      const notes = state.savedNotes || [];
+      if (drawer && list) {
+        if (notes.length) {
+          drawer.classList.remove("hidden");
+          list.innerHTML = notes.map((n, idx) => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700">${esc(n.classLevel)} · ${esc(n.subject)}</span>
+                <h4 class="font-extrabold text-slate-900 mt-1">${esc(n.topic)}</h4>
+                <p class="text-xs muted mt-1">${n.type === "notes" ? "✨ Animated Revision Notes" : "🎯 Practice Worksheet"}</p>
+              </div>
+              <div class="flex gap-3 pt-2 border-t border-slate-200 text-xs font-bold">
+                <button type="button" class="text-blue-700 underline" onclick="window.openSavedNote(${idx})">Open</button>
+                <button type="button" class="text-red-700 underline" onclick="window.deleteSavedNote(${idx})">Delete</button>
+              </div>
+            </div>
+          `).join("");
+        } else {
+          drawer.classList.add("hidden");
+        }
+      }
+    }
+
+    window.toggleTask = i => {
+      if (!state.tasks[i]) return;
+      state.tasks[i].done = !state.tasks[i].done;
+      saveState();
+    };
+    window.clearTasks = async () => {
+      if (await showConfirm("Clear tasks?", "Clear your current suggested tasks?")) {
+        state.tasks = [];
+        saveState();
+        showToast("Tasks cleared.", "info");
+      }
+    };
+    window.openSavedNote = idx => {
+      const note = state.savedNotes[idx];
+      if (!note) return;
+      $("sheetOutput").innerHTML = note.html;
+      $("printSheet").classList.remove("hidden");
+      $("replayAnimBtn").classList.remove("hidden");
+      $("saveNoteBtn").classList.add("hidden");
+      const keyEl = $("sheetOutput").querySelector("#worksheetAnswerKey");
+      if ($("toggleKeyBtn")) {
+        $("toggleKeyBtn").classList.toggle("hidden", !keyEl);
+        if (keyEl) $("toggleKeyBtn").textContent = keyEl.classList.contains("hidden") ? "👁️ Show Answer Key" : "🙈 Hide Answer Key";
+      }
+      $("sheetOutput").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.deleteSavedNote = async idx => {
+      if (await showConfirm("Delete note?", "Remove this saved note from this browser?")) {
+        state.savedNotes.splice(idx, 1);
+        saveState();
+        showToast("Note deleted.", "info");
+      }
+    };
+
+    $("accountForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = ($("studentName")?.value || "").trim().slice(0, 60);
+      const email = ($("studentEmail")?.value || "").trim().slice(0, 120);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setProfileStatus("Please enter a valid email address.", true);
+        showToast("Enter a valid email address.", "warning");
+        return;
+      }
+      state.profile = { name, email, savedAt: new Date().toISOString() };
+      saveState();
+      showToast("Local student profile saved!", "success");
+    });
+
+    $("signOut")?.addEventListener("click", async () => {
+      if (await showConfirm("Clear local profile?", "Clear the saved profile, tasks, and saved notes from this browser?")) {
+        state = { profile: null, tasks: [], savedNotes: [], lastStudyContext: null };
+        try { localStorage.removeItem("edutrackState"); } catch (e) { /* ignore */ }
+        try { if (typeof window.name === "string" && window.name.startsWith(WINDOW_PREFIX)) window.name = ""; } catch (e) { /* ignore */ }
+        if ($("studentName")) $("studentName").value = "";
+        if ($("studentEmail")) $("studentEmail").value = "";
+        renderState();
+        showToast("Local profile cleared.", "info");
+      }
+    });
+
+    // 4. DIAGNOSIS / SMART STUDY PLAN
+    $("diagnosisForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const cls = $("classLevel").value;
+      const board = $("boardLevel").value;
+      const stream = $("stream").value;
+      const subject = $("weakSubject").value;
+      const topic = $("weakTopic").value.trim();
+      const confidence = $("confidence").value;
+      const available = Number($("studyTime").value);
+      if (!subject || !topic) { showToast("Choose a subject and enter a chapter or topic.", "warning"); return; }
+      const count = available <= 10 ? 1 : 2;
+      const tasks = [];
+      if (confidence === "low") {
+        tasks.push({ title: `Read and explain: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.4)), detail: `Use your ${board} / school textbook section for “${topic}”. Read one small section, then write 2 key points in your own words.`, done: false });
+        if (count > 1) tasks.push({ title: `Try 2 starter questions: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.6)), detail: `Answer 2 basic questions from your textbook or class notes. Check worked examples and circle one unclear step.`, done: false });
+      } else if (confidence === "medium") {
+        tasks.push({ title: `Recall the key idea: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.35)), detail: `Without looking, write 3 facts, steps, terms or formulas from your notes. Reopen the book and correct them.`, done: false });
+        if (count > 1) tasks.push({ title: `Practise 3 questions: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.65)), detail: `Complete 3 questions from your textbook or teacher worksheet. Redo only missed questions.`, done: false });
+      } else {
+        tasks.push({ title: `Attempt 3 independent questions: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.6)), detail: `Choose 3 suitable questions from your current textbook or worksheet. Attempt without notes, then check.`, done: false });
+        if (count > 1) tasks.push({ title: `Fix one mistake: ${topic}`, subject: `${cls} · ${subject}`, minutes: Math.max(5, Math.floor(available * 0.4)), detail: `Pick one error or uncertain step. Write the corrected method in 2–3 lines and solve one similar example.`, done: false });
+      }
+      state.tasks = tasks;
+      state.lastStudyContext = { classLevel: cls, board, stream, subject, topic };
+      saveState();
+      $("taskArea")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("Smart study plan created!", "success");
+    });
+
+    // 5. INSTANT NCERT/CBSE WORKSHEET BANK + ANIMATED SVG NOTES
+    const NCERT_QUESTION_BANK = [
+      {
+        keys: ["journal", "debit", "credit", "ledger"],
+        mcqs: [
+          { q: "Goods sold to Mohan for cash ₹12,000 will be debited to:", opts: ["a) Mohan's A/c", "b) Sales A/c", "c) Cash A/c", "d) Purchases A/c"], ans: "c) Cash A/c (Asset increases, debit Cash A/c and credit Sales A/c)." },
+          { q: "Which of the following is a Nominal Account?", opts: ["a) Building A/c", "b) Outstanding Rent A/c", "c) Salaries A/c", "d) Cash A/c"], ans: "c) Salaries A/c." },
+          { q: "Cash withdrawn by proprietor for personal use is debited to:", opts: ["a) Capital A/c", "b) Drawings A/c", "c) Cash A/c", "d) Purchases A/c"], ans: "b) Drawings A/c." },
+          { q: "Discount allowed to a customer is:", opts: ["a) Debited to Discount Allowed A/c", "b) Credited to Discount Allowed A/c", "c) Debited to Cash A/c", "d) Ignored"], ans: "a) Debited to Discount Allowed A/c." }
+        ],
+        fillups: [
+          { q: "Fill in the blank: Increase in an asset is recorded on the ________ side.", ans: "Debit" },
+          { q: "True / False: Trade discount is recorded separately in the Journal.", ans: "False" },
+          { q: "Fill in the blank: A brief explanation below every journal entry is called a ________.", ans: "Narration" }
+        ],
+        shortQs: [
+          { q: "State the three Golden Rules of Accounting with one example each.", ans: "Personal: Dr. receiver, Cr. giver. Real: Dr. what comes in, Cr. what goes out. Nominal: Dr. expenses/losses, Cr. incomes/gains." },
+          { q: "Pass journal entry: Started business with cash ₹50,000 and furniture ₹20,000.", ans: "Cash A/c Dr. ₹50,000; Furniture A/c Dr. ₹20,000; To Capital A/c ₹70,000." },
+          { q: "Distinguish between Trade Discount and Cash Discount on two points.", ans: "Purpose (bulk buying vs prompt payment) and recording (not recorded vs recorded in Journal)." }
+        ],
+        caseStudy: {
+          scenario: "Riya started a stationery shop with ₹1,00,000 cash. She purchased goods for ₹30,000 less 10% trade discount on credit, sold half for ₹22,000 cash, and paid rent ₹5,000 by cheque.",
+          subQs: ["i) Net Purchases amount? (1 mark)", "ii) Entry for rent by cheque? (1 mark)", "iii) Entry for cash sales? (2 marks)"],
+          ans: "i) ₹27,000. ii) Rent A/c Dr. ₹5,000; To Bank A/c ₹5,000. iii) Cash A/c Dr. ₹22,000; To Sales A/c ₹22,000."
+        },
+        longQs: [
+          { q: "Journalise: (a) Bought goods from Suresh ₹15,000 (b) Paid Suresh ₹14,500 in full settlement (c) Paid wages ₹2,500 (d) Received commission ₹1,200.", ans: "(a) Purchases Dr. 15,000 To Suresh 15,000. (b) Suresh Dr. 15,000 To Cash 14,500 To Discount Received 500. (c) Wages Dr. 2,500 To Cash 2,500. (d) Cash Dr. 1,200 To Commission Received 1,200." },
+          { q: "Journalise: (a) Depreciation ₹4,000 (b) Charity in goods ₹3,000 (c) Outstanding rent ₹6,000 (d) Interest on capital ₹2,000.", ans: "(a) Depr. Dr. 4,000 To Machinery 4,000. (b) Charity Dr. 3,000 To Purchases 3,000. (c) Rent Dr. 6,000 To Outstanding Rent 6,000. (d) Int. on Capital Dr. 2,000 To Capital 2,000." }
+        ]
+      },
+      {
+        keys: ["management", "business studies", "fayol", "taylor", "demand", "supply", "economics"],
+        mcqs: [
+          { q: "Which principle emphasises 'one head and one plan'?", opts: ["a) Unity of Command", "b) Unity of Direction", "c) Scalar Chain", "d) Equity"], ans: "b) Unity of Direction." },
+          { q: "According to the Law of Demand, when price rises, quantity demanded:", opts: ["a) Rises", "b) Falls", "c) Stays zero", "d) Doubles"], ans: "b) Falls (ceteris paribus)." },
+          { q: "Market equilibrium occurs where:", opts: ["a) Qd > Qs", "b) Qd < Qs", "c) Qd = Qs", "d) Price = 0"], ans: "c) Qd = Qs." },
+          { q: "Primary objective of Financial Management is:", opts: ["a) Maximising sales", "b) Maximising shareholder wealth", "c) Cutting staff", "d) Evading tax"], ans: "b) Maximising shareholder wealth." }
+        ],
+        fillups: [
+          { q: "Fill in the blank: Receiving orders from one boss is Unity of ________.", ans: "Command" },
+          { q: "True / False: Business risk arises only from human causes.", ans: "False" },
+          { q: "Fill in the blank: Price Elasticity of Demand = %ΔQd / ________.", ans: "%ΔPrice" }
+        ],
+        shortQs: [
+          { q: "Differentiate between Effectiveness and Efficiency.", ans: "Effectiveness = achieving goals on time; Efficiency = achieving goals at minimum cost." },
+          { q: "Explain Gang Plank briefly.", ans: "Direct horizontal communication between equal-level employees during emergencies." },
+          { q: "Distinguish between substitute and complementary goods.", ans: "Substitutes replace each other (tea/coffee); complements are used together (car/petrol)." }
+        ],
+        caseStudy: {
+          scenario: "A firm adopts eco-friendly packaging before rivals after spotting rising green demand and delegates local decisions to branch managers.",
+          subQs: ["i) Advantage gained? (1 mark)", "ii) Management concept shown? (1 mark)", "iii) Two benefits? (2 marks)"],
+          ans: "i) First-mover advantage. ii) Decentralisation. iii) Higher market share and brand loyalty."
+        },
+        longQs: [
+          { q: "Explain any four principles of Henri Fayol with examples.", ans: "Division of Work, Authority & Responsibility, Discipline, Unity of Command — with clear workplace examples." },
+          { q: "Explain the Law of Demand with a schedule and three assumptions.", ans: "Inverse price-demand schedule; constant income, tastes, and related goods' prices." }
+        ]
+      }
+    ];
+
+    function findBankMatch(topic, subject) {
+      const hay = `${topic} ${subject}`.toLowerCase();
+      return NCERT_QUESTION_BANK.find(item => item.keys.some(k => hay.includes(k))) || null;
+    }
+
+    function buildDynamicWorksheetData(topic, subject, cls) {
+      const t = topic.trim();
+      return {
+        mcqs: [
+          { q: `Which statement best describes "${t}" in ${cls} ${subject}?`, opts: ["a) Unrelated to syllabus", "b) Has clear definitions, rules, and applications", "c) Needs no examples", "d) Only rote memorisation"], ans: "b) Has clear definitions, rules, and applications." },
+          { q: `Best first step when revising "${t}" under NCERT/CBSE is:`, opts: ["a) Skip definitions", "b) Master core terms and concepts", "c) Ignore units", "d) Skip practice"], ans: "b) Master core terms and concepts." },
+          { q: `How do you score step-marks on "${t}"?`, opts: ["a) Leave blanks", "b) Write clean steps, rules, and examples", "c) Omit diagrams", "d) Guess only"], ans: "b) Write clean steps, rules, and examples." },
+          { q: `Common exam error in "${t}" to avoid:`, opts: ["a) Checking totals", "b) Mixing key terms or skipping steps", "c) Reviewing NCERT", "d) Neat formatting"], ans: "b) Mixing key terms or skipping steps." }
+        ],
+        fillups: [
+          { q: `Fill in the blank: Core foundation for "${t}" comes from the ________ textbook.`, ans: "NCERT / CBSE" },
+          { q: `True / False: Showing working steps supports step-marking in "${t}".`, ans: "True" },
+          { q: `Fill in the blank: Self-checking against a ________ catches mistakes early.`, ans: "Model Answer Key" }
+        ],
+        shortQs: [
+          { q: `Define "${t}" in your own words with key ${subject} terms.`, ans: `Clear 2–3 line definition aligned with ${cls} ${subject} NCERT.` },
+          { q: `State three key features, rules, or steps of "${t}".`, ans: `Three distinct, accurate points with proper terminology.` },
+          { q: `Give one real-life or textbook example of "${t}".`, ans: `Concrete example demonstrating how "${t}" applies.` }
+        ],
+        caseStudy: {
+          scenario: `A ${cls} student presents "${t}" for ${subject}, explaining the main rule, one practical application, and one mistake classmates should avoid.`,
+          subQs: [`i) Core idea of "${t}"? (1 mark)`, `ii) One application/example? (1 mark)`, `iii) One common error & fix? (2 marks)`],
+          ans: `i) Accurate summary. ii) Valid example. iii) Plausible error with corrected method.`
+        },
+        longQs: [
+          { q: `Explain "${t}" with headings, rules/formulas (if applicable), and a neat example/diagram.`, ans: `Intro (1m) + 3–4 explained points (2m) + working/diagram (1m).` },
+          { q: `Compare "${t}" with a related concept from ${subject} on four points.`, ans: `4-row comparison table with accurate criteria.` }
+        ]
+      };
+    }
+
+    function buildTopicSvg(topic, subject) {
+      const label = esc((topic || subject || "Concept").slice(0, 24));
+      const lower = (subject || "").toLowerCase();
+      if (lower.includes("account")) {
+        return `<svg viewBox="0 0 420 150" class="w-full h-auto svg-draw" role="img" aria-label="Debit and Credit diagram">
+          <rect x="16" y="16" width="180" height="118" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <rect x="224" y="16" width="180" height="118" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <line x1="210" y1="10" x2="210" y2="140" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="106" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#3730a3">DEBIT (Dr.)</text>
+          <text x="106" y="74" text-anchor="middle" font-size="11" fill="#1e293b">Assets ↑ · Expenses ↑</text>
+          <text x="106" y="100" text-anchor="middle" font-size="11" fill="#475569">${label}</text>
+          <text x="314" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">CREDIT (Cr.)</text>
+          <text x="314" y="74" text-anchor="middle" font-size="11" fill="#1e293b">Liabilities ↑ · Income ↑</text>
+          <text x="314" y="100" text-anchor="middle" font-size="11" fill="#475569">Capital ↑</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 420 150" class="w-full h-auto svg-draw" role="img" aria-label="Concept mind map">
+        <circle cx="210" cy="75" r="40" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="210" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">CORE</text>
+        <text x="210" y="89" text-anchor="middle" font-size="10" fill="#4c1d95">${label}</text>
+        <line x1="170" y1="75" x2="110" y2="40" stroke="#0ea5e9" stroke-width="2.5"/>
+        <line x1="250" y1="75" x2="310" y2="40" stroke="#10b981" stroke-width="2.5"/>
+        <line x1="170" y1="75" x2="110" y2="114" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="250" y1="75" x2="310" y2="114" stroke="#ec4899" stroke-width="2.5"/>
+        <rect x="18" y="18" width="92" height="36" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="64" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1. Definition</text>
+        <rect x="310" y="18" width="92" height="36" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="356" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">2. Key Rule</text>
+        <rect x="18" y="96" width="92" height="36" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="64" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">3. Example</text>
+        <rect x="310" y="96" width="92" height="36" rx="9" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+        <text x="356" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#be185d">4. Exam Trap</text>
+      </svg>`;
+    }
+
+    function buildWorksheetHtml(topic, cls, subject) {
+      const t = esc(topic), c = esc(cls), sub = esc(subject);
+      const data = findBankMatch(topic, subject) || buildDynamicWorksheetData(topic, subject, cls);
+      return `
+        <div id="printable" class="text-slate-800 space-y-5">
+          <div class="anim-note-card rounded-2xl p-5 text-white bg-gradient-to-r from-indigo-700 via-violet-700 to-blue-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+              <span>CBSE / NCERT · ${c} · ${sub}</span>
+              <span>SESSION 2026–27</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-black mt-2">${t}</h3>
+            <div class="flex flex-wrap gap-3 mt-3 pt-3 border-t border-white/25 text-xs font-bold">
+              <span class="bg-white/20 px-3 py-1 rounded-full">Max Marks: 25</span>
+              <span class="bg-white/20 px-3 py-1 rounded-full">Time: 45 Min</span>
+            </div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-1 rounded-2xl bg-violet-50 border border-violet-200 p-4">
+            <div class="flex items-center justify-between mb-3"><h4 class="font-extrabold text-violet-900">Section A — MCQs</h4><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-200 text-violet-900">4 × 1 = 4 Marks</span></div>
+            <div class="space-y-2.5">${data.mcqs.map((m, i) => `<div class="p-3 rounded-xl bg-white border border-slate-200"><p class="font-semibold text-slate-900">Q${i + 1}. ${esc(m.q)}</p><div class="grid sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-700">${m.opts.map(o => `<span>${esc(o)}</span>`).join("")}</div></div>`).join("")}</div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-2 rounded-2xl bg-cyan-50 border border-cyan-200 p-4">
+            <div class="flex items-center justify-between mb-2"><h4 class="font-extrabold text-cyan-900">Section B — Fill in the Blanks / True or False</h4><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-200 text-cyan-900">3 × 1 = 3 Marks</span></div>
+            <div class="text-sm text-slate-800">${data.fillups.map((f, i) => `<p class="py-1.5 border-b border-slate-100 last:border-0"><b>Q${i + 5}.</b> ${esc(f.q)}</p>`).join("")}</div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="flex items-center justify-between mb-3"><h4 class="font-extrabold text-emerald-900">Section C — Short Answer</h4><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900">3 × 2 = 6 Marks</span></div>
+            <div class="space-y-2.5">${data.shortQs.map((s, i) => `<div class="p-3 rounded-xl bg-white border border-slate-200"><p class="font-semibold text-slate-900">Q${i + 8}. ${esc(s.q)} <span class="text-xs font-bold text-slate-500 float-right">[2 Marks]</span></p></div>`).join("")}</div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-4 rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="flex items-center justify-between mb-3"><h4 class="font-extrabold text-amber-900">Section D — Case Study (Q11)</h4><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">4 Marks</span></div>
+            <div class="p-4 rounded-xl bg-white border border-amber-200"><p class="text-slate-800"><b>Scenario:</b> ${esc(data.caseStudy.scenario)}</p><div class="mt-3 space-y-1.5 font-medium text-slate-900">${data.caseStudy.subQs.map(sq => `<p>${esc(sq)}</p>`).join("")}</div></div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-5 rounded-2xl bg-pink-50 border border-pink-200 p-4">
+            <div class="flex items-center justify-between mb-3"><h4 class="font-extrabold text-pink-900">Section E — Long Answer</h4><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-900">2 × 4 = 8 Marks</span></div>
+            <div class="space-y-2.5">${data.longQs.map((l, i) => `<div class="p-3 rounded-xl bg-white border border-slate-200"><p class="font-semibold text-slate-900">Q${i + 12}. ${esc(l.q)} <span class="text-xs font-bold text-slate-500 float-right">[4 Marks]</span></p></div>`).join("")}</div>
+          </div>
+          <div id="worksheetAnswerKey" class="hidden note-card rounded-2xl bg-slate-900 text-white p-5 space-y-3">
+            <h4 class="text-lg font-extrabold text-emerald-300">✅ COMPLETE ANSWER KEY &amp; MARKING SCHEME</h4>
+            <div class="text-xs space-y-2 leading-relaxed">
+              <p class="font-bold text-violet-300 uppercase">Section A</p>
+              <ul class="list-disc pl-5 space-y-1">${data.mcqs.map((m, i) => `<li><b>Q${i + 1}:</b> ${esc(m.ans)}</li>`).join("")}</ul>
+              <p class="font-bold text-cyan-300 uppercase pt-2">Section B</p>
+              <ul class="list-disc pl-5 space-y-1">${data.fillups.map((f, i) => `<li><b>Q${i + 5}:</b> ${esc(f.ans)}</li>`).join("")}</ul>
+              <p class="font-bold text-emerald-300 uppercase pt-2">Section C</p>
+              <ul class="list-disc pl-5 space-y-1">${data.shortQs.map((s, i) => `<li><b>Q${i + 8}:</b> ${esc(s.ans)}</li>`).join("")}</ul>
+              <p class="font-bold text-amber-300 uppercase pt-2">Section D</p>
+              <p class="pl-5">${esc(data.caseStudy.ans)}</p>
+              <p class="font-bold text-pink-300 uppercase pt-2">Section E</p>
+              <ul class="list-disc pl-5 space-y-1">${data.longQs.map((l, i) => `<li><b>Q${i + 12}:</b> ${esc(l.ans)}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buildNotesHtml(topic, cls, subject) {
+      const t = esc(topic), c = esc(cls), sub = esc(subject);
+      return `
+        <div id="printable" class="text-slate-800">
+          <div class="anim-note-card rounded-2xl p-5 text-white bg-gradient-to-r from-fuchsia-600 via-violet-600 to-blue-600">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs uppercase tracking-widest font-extrabold">${c} · ${sub} · SESSION 2026–27</p>
+              <span class="anim-float text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20">Instant AI Notes</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-black mt-2">${t}</h3>
+            <p class="mt-2">✨ ANIMATED COLOURFUL REVISION NOTES + DRAWING</p>
+          </div>
+          <div class="note-card anim-note-card anim-delay-1 rounded-2xl bg-white border-2 border-violet-200 p-4 mt-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <b class="text-violet-800 text-xs uppercase tracking-wider">🎨 Animated SVG Concept Drawing</b>
+              <span class="anim-float text-xs font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">Live Drawing</span>
+            </div>
+            ${buildTopicSvg(topic, subject)}
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mt-4">
+            <div class="note-card anim-note-card anim-delay-2 rounded-2xl bg-violet-50 border border-violet-200 p-4"><b class="text-violet-800">💡 BIG IDEA</b><p class="mt-2">Explain <b>${t}</b> in one clear sentence using your prescribed textbook and your own words.</p></div>
+            <div class="note-card anim-note-card anim-delay-3 rounded-2xl bg-cyan-50 border border-cyan-200 p-4"><b class="text-cyan-800">🧠 KEY TERMS</b><p class="mt-2">List 3–5 core terms, rules, formulas, or steps from ${sub} with a short meaning beside each.</p></div>
+            <div class="note-card anim-note-card anim-delay-4 rounded-2xl bg-amber-50 border border-amber-200 p-4"><b class="text-amber-800">🪄 WORKED EXAMPLE</b><p class="mt-2">Copy one textbook example for <b>${t}</b>, label each step, and note units or debit/credit sides.</p></div>
+            <div class="note-card anim-note-card anim-delay-5 rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><b class="text-emerald-800">🚦 COMMON MISTAKE</b><p class="mt-2">Identify one frequent mistake in <b>${t}</b> and write the corrected check right beside it.</p></div>
+          </div>
+          <div class="note-card anim-note-card anim-delay-6 rounded-2xl bg-pink-50 border border-pink-200 p-4 mt-4"><b class="text-pink-800">✍️ TEACH IT BACK</b><p class="mt-2">Explain <b>${t}</b> aloud in 60 seconds using 3 bullet points and 1 real example.</p></div>
+          <p class="mt-6 border-t pt-3 text-xs text-slate-500">EduTrack · Learn • Practise • Grow · Verify facts against your current school/board syllabus.</p>
+        </div>`;
+    }
+
+    $("toggleKeyBtn")?.addEventListener("click", () => {
+      const keyEl = $("sheetOutput")?.querySelector("#worksheetAnswerKey");
+      if (!keyEl) return;
+      const hidden = keyEl.classList.toggle("hidden");
+      $("toggleKeyBtn").textContent = hidden ? "👁️ Show Answer Key" : "🙈 Hide Answer Key";
+    });
+    $("replayAnimBtn")?.addEventListener("click", () => {
+      const out = $("sheetOutput");
+      if (!out) return;
+      const html = out.innerHTML;
+      out.innerHTML = "";
+      void out.offsetWidth;
+      out.innerHTML = html;
+    });
+    $("saveNoteBtn")?.addEventListener("click", () => {
+      if (!lastGeneratedNote) return;
+      state.savedNotes.unshift(lastGeneratedNote);
+      if (state.savedNotes.length > 24) state.savedNotes.length = 24;
+      saveState();
+      showToast("Note saved locally!", "success");
+    });
+    $("printSheet")?.addEventListener("click", () => window.print());
+
+    $("worksheetForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const cls = $("worksheetClass").value;
+      const subject = $("worksheetSubject").value;
+      const topic = $("worksheetTopic").value.trim();
+      const type = $("worksheetType").value;
+      if (!subject || !topic) { showToast("Select a subject and enter a topic.", "warning"); return; }
+
+      const html = type === "worksheet" ? buildWorksheetHtml(topic, cls, subject) : buildNotesHtml(topic, cls, subject);
+      lastGeneratedNote = { classLevel: cls, subject, topic, type, html, savedAt: new Date().toISOString() };
+      state.lastStudyContext = { classLevel: cls, stream: $("worksheetStream").value, subject, topic };
+      saveState();
+
+      $("sheetOutput").innerHTML = html;
+      $("printSheet").classList.remove("hidden");
+      $("replayAnimBtn").classList.remove("hidden");
+      $("saveNoteBtn").classList.remove("hidden");
+      const keyEl = $("sheetOutput").querySelector("#worksheetAnswerKey");
+      if ($("toggleKeyBtn")) {
+        $("toggleKeyBtn").classList.toggle("hidden", !keyEl);
+        $("toggleKeyBtn").textContent = "👁️ Show Answer Key";
+      }
+      if ($("aiStatusBanner")) {
+        $("aiStatusBanner").textContent = type === "worksheet"
+          ? "⚡ Instant 25-mark NCERT/CBSE worksheet ready! Attempt first, then click '👁️ Show Answer Key'."
+          : "⚡ Instant animated colourful notes + SVG drawing ready! Click '↻ Replay Animation' anytime.";
+        $("aiStatusBanner").classList.remove("hidden");
+      }
+    });
+
+    // 6. FLOATING AI TUTOR (INSTANT, ZERO-DELAY)
+    function appendTutorMsg(html, isUser) {
+      const box = $("aiTutorMessages");
+      if (!box) return;
+      const row = document.createElement("div");
+      row.className = isUser
+        ? "rounded-2xl rounded-br-sm bg-slate-900 text-white p-3 ml-8 text-xs sm:text-sm"
+        : "rounded-2xl rounded-tl-sm bg-white border border-slate-200 p-3 mr-4 shadow-sm text-slate-700 text-xs sm:text-sm";
+      row.innerHTML = html;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function buildMentorReply(q) {
+      const lower = q.toLowerCase();
+      const ctx = state.lastStudyContext || {};
+      const subject = ctx.subject || $("worksheetSubject")?.value || "Commerce";
+      const topic = ctx.topic || $("worksheetTopic")?.value?.trim() || subject;
+      if (lower.includes("quiz")) {
+        return `<b>⚡ Quick 3-Question Check (${esc(topic)})</b>
+          <ol class="list-decimal pl-5 mt-2 text-xs space-y-1">
+            <li>Define <b>${esc(topic)}</b> in one sentence.</li>
+            <li>State one rule, formula, or accounting/economic principle behind it.</li>
+            <li>Solve one NCERT example without peeking.</li>
+          </ol>`;
+      }
+      if (lower.includes("strategy") || lower.includes("exam")) {
+        return `<b>🎯 Exam Strategy for ${esc(topic)}</b>
+          <ul class="list-disc pl-5 mt-2 text-xs space-y-1">
+            <li>Start with a crisp definition or formula for step-marking.</li>
+            <li>Underline keywords and keep ledger/diagram labels neat.</li>
+            <li>Reserve 5 minutes to audit signs, units, and sub-parts.</li>
+          </ul>
+          <div class="mt-2 rounded-xl border border-violet-200 bg-violet-50/60 p-2">${buildTopicSvg(topic, subject)}</div>`;
+      }
+      if (lower.includes("example")) {
+        return `<b>📝 Worked Example Approach · ${esc(topic)}</b>
+          <p class="text-xs mt-1.5">Take one NCERT problem on <b>${esc(topic)}</b>, cover the solution, write your own steps, and compare where you differed.</p>`;
+      }
+      return `<b>💡 Mentor Guide · ${esc(q.slice(0, 90))}</b>
+        <ul class="list-disc pl-5 mt-2 text-xs space-y-1">
+          <li><b>Core idea:</b> Summarise <b>${esc(topic)}</b> in your own words.</li>
+          <li><b>Key points:</b> Pair 3 textbook terms with 1 example.</li>
+          <li><b>Practise:</b> Generate a 25-mark worksheet in the studio above.</li>
+        </ul>
+        <div class="mt-2 rounded-xl border border-slate-200 bg-slate-50 p-2">${buildTopicSvg(topic, subject)}</div>`;
+    }
+
+    function askTutor(prompt) {
+      const text = (prompt || "").trim();
+      if (!text) return;
+      appendTutorMsg(esc(text), true);
+      if ($("aiTutorInput")) $("aiTutorInput").value = "";
+      appendTutorMsg(buildMentorReply(text), false);
+    }
+
+    $("aiTutorFab")?.addEventListener("click", () => {
+      $("aiTutorDrawer")?.classList.toggle("hidden");
+      if (!$("aiTutorDrawer")?.classList.contains("hidden")) $("aiTutorInput")?.focus();
+    });
+    $("closeAiTutorBtn")?.addEventListener("click", () => $("aiTutorDrawer")?.classList.add("hidden"));
+    $("aiTutorForm")?.addEventListener("submit", e => { e.preventDefault(); askTutor($("aiTutorInput").value); });
+    document.querySelectorAll(".ai-quick-btn").forEach(btn => {
+      btn.addEventListener("click", () => askTutor(btn.dataset.prompt || btn.textContent));
+    });
+
+    // 7. PRESENTATION DECK
+    const slides = Array.from(document.querySelectorAll(".deck-slide"));
+    if (slides.length) {
+      let current = 0;
+      const show = n => {
+        current = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => {
+          s.classList.toggle("hidden", i !== current);
+          s.classList.toggle("flex", i === current);
+        });
+        if ($("deckCounter")) $("deckCounter").textContent = `Slide ${current + 1} of ${slides.length}`;
+        if ($("deckProgress")) $("deckProgress").style.width = ((current + 1) / slides.length * 100) + "%";
+      };
+      $("deckPrev")?.addEventListener("click", () => show(current - 1));
+      $("deckNext")?.addEventListener("click", () => show(current + 1));
+      $("deckStart")?.addEventListener("click", () => show(0));
+      show(0);
+    }
+
+    renderState();
+    document.addEventListener("DOMContentLoaded", () => {
+      syncSubjectControls();
+      renderState();
+    });
+  })();
+  </script>
+</body>
+</html>
